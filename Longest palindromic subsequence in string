@@ -1,0 +1,33 @@
+class Solution {
+
+    public String ans(int i, int j , String s, String rev, String dp[][]){
+
+        if(i == s.length() || j == rev.length()){
+            return "";
+        }
+
+        if(dp[i][j]!= null){
+            return dp[i][j];
+        }
+
+        if(s.charAt(i) == rev.charAt(j)){
+            dp[i][j] = s.charAt(i) + ans(i+1, j+1, s, rev, dp);
+        }else{
+            String r = ans(i+1,j,s,rev,dp);
+            String y = ans(i, j+1, s,rev,dp);
+            if(r.length() > y.length()){
+                return dp[i][j] = r; 
+            }else{
+                return dp[i][j] = y;
+            }
+        }
+        return dp[i][j];
+        
+    }
+    public String longestPalindrome(String s) {
+       String dp[][] = new String[s.length()][s.length()];
+       String rev = new StringBuilder(s).reverse().toString();
+
+        return ans(0, 0, s, rev, dp);
+    }
+}
