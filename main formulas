@@ -1,0 +1,153 @@
+For LeetCode 125 - Valid Palindrome ("A man, a plan, a canal: Panama" → "amanaplanacanalpanama"), these are the most common string methods and approaches you should know.
+
+1. Convert to Lowercase
+String s = "AbCd";
+
+s = s.toLowerCase();
+
+Result:
+
+"abcd"
+
+When case doesn't matter:
+
+'A' == 'a'   // false
+
+Character.toLowerCase('A') == Character.toLowerCase('a')
+// true
+2. Keep Only Letters and Digits (Regex)
+
+Most common solution:
+
+s = s.toLowerCase().replaceAll("[^a-z0-9]", "");
+
+Example:
+
+String s = "A man, a plan, a canal: Panama";
+
+s = s.toLowerCase().replaceAll("[^a-z0-9]", "");
+
+System.out.println(s);
+
+Output:
+
+amanaplanacanalpanama
+Meaning
+[^a-z0-9]
+
+Means:
+
+Remove everything except
+
+a-z
+0-9
+3. Character by Character
+
+No regex:
+
+StringBuilder sb = new StringBuilder();
+
+for(char c : s.toCharArray()) {
+
+    if(Character.isLetterOrDigit(c)) {
+        sb.append(Character.toLowerCase(c));
+    }
+}
+
+s = sb.toString();
+
+Interviewers often prefer this.
+
+4. Reverse String
+String rev = new StringBuilder(s)
+                .reverse()
+                .toString();
+5. Check Palindrome
+if(s.equals(rev))
+    return true;
+6. Best Two Pointer Solution
+
+No extra string creation.
+
+int left = 0;
+int right = s.length()-1;
+
+while(left < right){
+
+    while(left < right &&
+          !Character.isLetterOrDigit(s.charAt(left)))
+        left++;
+
+    while(left < right &&
+          !Character.isLetterOrDigit(s.charAt(right)))
+        right--;
+
+    if(Character.toLowerCase(s.charAt(left))
+       != Character.toLowerCase(s.charAt(right)))
+        return false;
+
+    left++;
+    right--;
+}
+
+return true;
+
+Time: O(n)
+Space: O(1)
+
+This is the expected interview solution.
+
+Useful String Methods for DSA
+Convert String → char[]
+char[] arr = s.toCharArray();
+Split by Space
+String[] words = s.split("\\s+");
+
+Example:
+
+"hello   world".split("\\s+")
+
+Output:
+
+["hello", "world"]
+Remove Spaces
+s = s.replace(" ", "");
+
+or
+
+s = s.replaceAll("\\s+", "");
+Append Characters
+StringBuilder sb = new StringBuilder();
+
+sb.append('a');
+sb.append('b');
+Check Character Type
+Character.isLetter(c)
+
+Character.isDigit(c)
+
+Character.isLetterOrDigit(c)
+
+Character.isUpperCase(c)
+
+Character.isLowerCase(c)
+Convert Character Case
+Character.toLowerCase(c)
+
+Character.toUpperCase(c)
+String ↔ Integer
+int n = Integer.parseInt("123");
+
+String s = String.valueOf(123);
+StringBuilder Operations
+sb.append()
+
+sb.deleteCharAt(i)
+
+sb.reverse()
+
+sb.length()
+
+sb.charAt(i)
+
+sb.toString()
